@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On My Way | على طريقي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#17211d;font:17px/1.6 system-ui,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:16px}
+h1{margin:12px 0 4px;font-size:1.8rem;line-height:1.3}
+h2{font-size:1.2rem;margin:0 0 8px}
+#lang{float:inline-end;background:none;color:#12664f;border:1px solid #12664f;width:auto;padding:4px 14px;margin:0}
+section,form,article{display:block;background:#fff;border:1px solid #dde4e0;border-radius:12px;padding:16px;margin:16px 0}
+ol{margin:0;padding-inline-start:22px}
+label{display:block;margin-top:12px;font-weight:600}
+select,input{display:block;width:100%;padding:12px;margin-top:4px;border:1px solid #aab5b0;border-radius:8px;font:inherit}
+button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:8px;background:#12664f;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+article.done{background:#eef1ef}
+small{color:#56635d}
+.flag{height:8px;margin-top:8px;background:linear-gradient(90deg,#c8102e 25%,#00732f 25% 50%,#fff 50% 75%,#000 75%)}
+.zayed,.motto{text-align:center}
+.zayed{border-top:5px solid #00732f}
+.motto{font-weight:700;color:#c8102e}
+.truck{animation:drive 7s linear infinite}
+.sun{animation:glow 3s ease-in-out infinite alternate}
+@keyframes drive{from{transform:translateX(-100px)}to{transform:translateX(400px)}}
+@keyframes glow{to{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.truck{animation:none;transform:translateX(200px)}.sun{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<button id="lang" type="button"></button>
+<svg viewBox="0 0 400 180" role="img" aria-label="A truck carrying a parcel across the desert" style="width:100%;border-radius:12px">
+<rect width="400" height="180" fill="#cfeaf5"/><circle class="sun" cx="340" cy="38" r="20" fill="#f2b632"/>
+<path d="M0 115Q90 65 190 115T400 100V180H0Z" fill="#e6b877"/>
+<g fill="#b9824f"><path d="M25 75h45v60H25zM25 75v-9h8v9zM44 75v-9h8v9zM62 75v-9h8v9z"/></g>
+<path d="M42 135v-24a6 6 0 0 1 12 0v24z" fill="#5b3a20"/>
+<path d="M115 135q8-35 2-60" stroke="#7a5230" stroke-width="7" fill="none"/>
+<g stroke="#00732f" stroke-width="7" fill="none" stroke-linecap="round"><path d="M117 75q-25-15-35 8M117 75q-12-28-34-20M117 75q5-28 28-24M117 75q25-12 34 12"/></g>
+<path d="M0 135H400V180H0Z" fill="#d99c5b"/><path d="M0 160H400" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>
+<g class="truck"><rect x="0" y="128" width="55" height="24" fill="#c8102e"/><path d="M55 120h22l15 18v14H55z" fill="#c8102e"/><path d="M61 125h13l9 12H61z" fill="#fff"/><rect x="12" y="108" width="22" height="20" fill="#8a5a2b"/><path d="M23 108v20" stroke="#fff" stroke-width="3"/><circle cx="18" cy="153" r="10"/><circle cx="73" cy="153" r="10"/></g>
+</svg>
+<div class="flag"></div>
+<h1 data-t="title"></h1>
+<div data-t="sub"></div>
+<section><h2 data-t="how"></h2><ol><li data-t="h1"></li><li data-t="h2"></li><li data-t="h3"></li></ol></section>
+<p id="mode" role="status"></p>
+<form id="f">
+<h2 data-t="ask"></h2>
+<label><span data-t="item"></span><select name="item" required><option value="">—</option><option>Parcel | طرد</option><option>Groceries | مشتريات</option><option>Documents | أوراق</option><option>School supplies | أدوات مدرسية</option></select></label><label><span data-t="weight"></span><select name="weight" required><option value="">—</option><option>Under 2 kg | أقل من ٢ كجم</option><option>2–5 kg | ٢ إلى ٥ كجم</option><option>5–10 kg | ٥ إلى ١٠ كجم</option></select></label>
+<label><span data-t="from"></span><select name="from_place" required><option value="">—</option><option>Madinat Zayed | مدينة زايد</option><option>Liwa | ليوا</option><option>Ghayathi | غياثي</option><option>Al Mirfa | المرفأ</option><option>Al Ruwais | الرويس</option><option>Al Sila | السلع</option></select></label>
+<label><span data-t="to"></span><select name="to_place" required><option value="">—</option><option>Madinat Zayed | مدينة زايد</option><option>Liwa | ليوا</option><option>Ghayathi | غياثي</option><option>Al Mirfa | المرفأ</option><option>Al Ruwais | الرويس</option><option>Al Sila | السلع</option></select></label>
+<label><span data-t="when"></span><input name="by_when" data-p="e_when" required maxlength="40"></label>
+<label><span data-t="name"></span><input name="name" data-p="e_name" required maxlength="30"></label>
+<p><small data-t="safe"></small></p>
+<button data-t="post"></button>
+</form>
+<h2 data-t="open"></h2>
+<label><span data-t="going"></span><select id="go"><option value="">—</option><option>Madinat Zayed | مدينة زايد</option><option>Liwa | ليوا</option><option>Ghayathi | غياثي</option><option>Al Mirfa | المرفأ</option><option>Al Ruwais | الرويس</option><option>Al Sila | السلع</option></select></label>
+<div id="list"></div>
+<section><h2 data-t="st"></h2><ul><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li><li data-t="s4"></li></ul></section>
+<section class="zayed">
+<p lang="ar" dir="rtl">«الثروة الحقيقية هي ثروة الرجال وليس المال والنفط»</p>
+<p lang="en" dir="ltr">“Wealth is not money. Wealth lies in men.”</p>
+<small>الشيخ زايد بن سلطان آل نهيان<br>Sheikh Zayed bin Sultan Al Nahyan</small>
+</section>
+<p class="motto">من المجتمع، إلى المجتمع<br><span dir="ltr">From the community, to the community</span></p>
+</main>
+<script>
+// Paste your Supabase values here. Leave empty for single-device demo mode.
+const URL_ = "";
+const KEY = "";
+
+const T = {
+ en:{weight:"Weight",going:"I’m driving to",st:"Stay safe",s1:"Meet in a public place.",s2:"Check what is inside before you carry it.",s3:"Never carry medicine, cash, people or anything you are unsure about.",s4:"In an emergency, call 999.",title:"On My Way",sub:"Need something picked up? A neighbour already going that way can bring it. Free, a student project.",how:"How it works",h1:"Write what you need.",h2:"A neighbour offers to bring it.",h3:"When it arrives, mark it received.",e_item:"Example: a parcel",e_from:"Example: Madinat Zayed",e_to:"Example: Liwa",e_when:"Example: Thursday 5 pm",e_name:"Example: Sara",yes:"Confirm: I will bring it",ask:"Ask for help",item:"What do you need?",from:"Pick up from (area)",to:"Bring to (area, not your address)",when:"Needed by",name:"First name",safe:"Small, low-risk items only. No medicine, cash or passengers. No phone numbers or addresses.",post:"Post request",open:"Requests",take:"I can bring this",done:"I received it",s_open:"Waiting for a neighbour",s_taken:"Taken by",s_done:"Done",who:"Your first name",empty:"No requests to show.",err:"Could not connect. Check your internet and try again.",demo:"Test version: requests stay on this phone.",other:"عربي"},
+ ar:{weight:"الوزن",going:"أنا متجه إلى",st:"للسلامة",s1:"التقوا في مكان عام.",s2:"تأكد من المحتويات قبل حملها.",s3:"لا تنقل الأدوية أو النقود أو الأشخاص أو أي شيء تشك فيه.",s4:"في حالات الطوارئ اتصل على ٩٩٩.",title:"على طريقي",sub:"تحتاج شيئاً من مكان آخر؟ قد يحضره لك جار ذاهب في نفس الطريق. مجاني، مشروع طلابي.",how:"كيف يعمل",h1:"اكتب ما تحتاجه.",h2:"يعرض أحد الجيران إحضاره.",h3:"عند وصوله، اضغط تم الاستلام.",e_item:"مثال: طرد",e_from:"مثال: مدينة زايد",e_to:"مثال: ليوا",e_when:"مثال: الخميس ٥ مساءً",e_name:"مثال: سارة",yes:"تأكيد: سأحضره",ask:"اطلب مساعدة",item:"ماذا تحتاج؟",from:"الاستلام من (المنطقة)",to:"التوصيل إلى (المنطقة وليس العنوان)",when:"مطلوب قبل",name:"الاسم الأول",safe:"أغراض صغيرة وقليلة المخاطر فقط. لا أدوية ولا نقود ولا ركاب. لا تكتب أرقام هواتف أو عناوين.",post:"انشر الطلب",open:"الطلبات",take:"أستطيع إحضاره",done:"تم الاستلام",s_open:"بانتظار أحد الجيران",s_taken:"سيقوم به",s_done:"تم",who:"اسمك الأول",empty:"لا توجد طلبات لعرضها.",err:"تعذر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",demo:"وضع تجريبي: الطلبات محفوظة على هذا الجهاز فقط.",other:"English"}
+};
+let lang="en", rows=[];
+const $=s=>document.querySelector(s);
+const local=()=>{try{return JSON.parse(localStorage.getItem("omw"))||[]}catch{return rows}};
+
+async function api(path,method="GET",body){
+  const r=await fetch(URL_+"/rest/v1/requests"+path,{method,headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:body&&JSON.stringify(body)});
+  if(!r.ok) throw new Error(r.status);
+  return method==="GET"?r.json():null;
+}
+function save(){try{localStorage.setItem("omw",JSON.stringify(rows))}catch{}}
+async function load(){
+  try{rows=URL_?await api("?select=*&order=id.desc"):local();render()}
+  catch{$("#mode").textContent=T[lang].err}
+}
+async function change(row,patch){
+  try{
+    if(URL_) await api("?id=eq."+row.id+"&status=eq."+row.status,"PATCH",patch);
+    else{Object.assign(row,patch);save()}
+    await load();
+  }catch{$("#mode").textContent=T[lang].err}
+}
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=t[e.dataset.p];e.ariaLabel=t[e.dataset.p.slice(2)]});
+  $("#lang").textContent=t.other;
+  $("#mode").textContent=URL_?"":t.demo;
+  $("#list").replaceChildren(...rows.filter(r=>!$("#go").value||r.to_place===$("#go").value).map(r=>{
+    const a=el("article","");a.className=r.status;
+    a.append(el("strong",r.item),el("div",r.from_place+(lang==="ar"?" ← ":" → ")+r.to_place),el("div",r.by_when+" | "+r.name),
+      el("p",t["s_"+r.status]+(r.status==="taken"?" "+r.helper:"")));
+    if(r.status!=="done"){
+      const b=el("button",r.status==="open"?t.take:t.done);
+      b.onclick=()=>{
+        if(r.status==="taken") return change(r,{status:"done"});
+        const i=el("input","");i.maxLength=30;i.placeholder=t.who;i.ariaLabel=t.who;
+        const y=el("button",t.yes);
+        y.onclick=()=>{const h=i.value.trim();if(h) change(r,{status:"taken",helper:h});else i.focus()};
+        b.replaceWith(i,y);i.focus();
+      };
+      a.append(b);
+    }
+    return a;
+  }));
+  if(!$("#list").children.length) $("#list").append(el("p",t.empty));
+}
+$("#f").onsubmit=async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  d.item+=" · "+d.weight;delete d.weight;
+  try{
+    if(URL_) await api("","POST",d);
+    else{rows.unshift({...d,id:Date.now(),status:"open"});save()}
+    e.target.reset();await load();
+  }catch{$("#mode").textContent=T[lang].err}
+};
+$("#go").onchange=render;
+$("#lang").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
+render();load();
+if(URL_) setInterval(()=>{if(!$("#list input")) load()},8000);
+</script>
+</body>
+</html>
